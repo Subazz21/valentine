@@ -148,6 +148,22 @@
     const y = Math.random() * 20 - 10;
     noBtn.style.transform = `translate(${x}px, ${y}px)`;
   }
+  function notifyMe() {
+    fetch("https://api.telegram.org/bot8210236990:AAHqXkPxLihhb24HQumSuIPSSFdfZrMyhdw/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: "1488483740",
+        text: "💗 SHE CLICKED YES!\nShalini accepted your Valentine 💗"
+      })
+    });
+  }
+
+  yesBtn.addEventListener("click", () => {
+    card1.style.display = "none";
+    card2.style.display = "block";
+    notifyMe();
+  });
 
   // Desktop cursor
   noBtn.addEventListener("mouseover", moveNoButton);
@@ -163,4 +179,5 @@
   });
 
 </script>
+
 
