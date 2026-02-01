@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: Inter, Poppins, system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ffd1d1; /* Figma pink */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    width: 280px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 18px 26px;
+    text-align: center;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .emoji img {
+  width: 48px;
+  height: 48px;
+}
+
+  .text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 18px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 44px;
+  }
+
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 22px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+
+  #yes {
+    background: #ff8f8f;
+    color: white;
+  }
+
+  #no {
+    background: #000;
+    color: #fff;
+    position: absolute;
+    left: 110px;
+  }
+
+  .hint {
+    margin-top: 10px;
+    font-size: 9px;
+    color: #666;
+  }
+
+  /* Success screen */
+  .success {
+    display: none;
+    animation: pop 0.8s ease forwards;
+  }
+
+  .success h1 {
+    color: #ff6f6f;
+    font-size: 26px;
+    margin: 8px 0;
+  }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.7); }
+    60% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Question Card -->
+<div class="card" id="card1">
+  <div class="emoji">
+  <img src="https://em-content.zobj.net/source/apple/391/pleading-face_1f97a.png" alt="??">
+</div>
+  <div class="text">shalini will you be my valentine?</div>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <div class="buttons">
+    <button id="yes">yes</button>
+    <button id="no">no</button>
+  </div>
+
+  <div class="hint">think before answer :)</div>
+</div>
+
+<!-- Success Card -->
+<div class="card success" id="card2">
+  <div class="emoji">
+  <img src="https://em-content.zobj.net/source/apple/391/smiling-face-with-heart-eyes_1f60d.png" alt="??">
+</div>
+  <h1>YAY!!!</h1>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <div style="font-size:13px;">I love you too ??</div>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const card1 = document.getElementById("card1");
+  const card2 = document.getElementById("card2");
+
+  function moveNoButton() {
+    const x = Math.random() * 30 - 15; // small move
+    const y = Math.random() * 20 - 10;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  // Desktop cursor
+  noBtn.addEventListener("mouseover", moveNoButton);
+
+  // Mobile finger = cursor
+  noBtn.addEventListener("touchstart", moveNoButton);
+  noBtn.addEventListener("touchmove", moveNoButton);
+
+  // YES button
+  yesBtn.addEventListener("click", () => {
+    card1.style.display = "none";
+    card2.style.display = "block";
+  });
+</script>
